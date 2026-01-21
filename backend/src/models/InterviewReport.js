@@ -10,6 +10,8 @@ const interviewReportSchema = new mongoose.Schema(
       {
         questionText: { type: String, required: true },
         userAnswer: { type: String, required: true },
+        phase: { type: String },
+        questionType: { type: String },
         aiEvaluation: {
           overallScore: { type: Number, required: true },
           dimensionScores: {

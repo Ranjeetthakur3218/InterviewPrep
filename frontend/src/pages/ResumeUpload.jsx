@@ -111,12 +111,20 @@ export default function ResumeUpload() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-white to-blue-50 px-4 py-8">
-      <div className="mx-auto max-w-3xl space-y-8">
-        <div className="text-center space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight">Setup your interview</h1>
-          <p className="text-gray-600 text-sm">
-            Upload your resume and define your target role. We will tailor the interview based on your experience.
+    <div className="min-h-screen bg-[#020617] text-slate-100 px-4 py-10 flex items-start justify-center">
+      <div className="w-full max-w-5xl space-y-8">
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Step 1 · Setup your interview
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+            <span className="bg-clip-text text-transparent bg-linear-to-r from-indigo-400 via-purple-400 to-cyan-400">
+              Upload your resume
+            </span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300/80 max-w-2xl mx-auto">
+            Upload your resume and define your target role. We will tailor the interview questions based on your experience.
           </p>
         </div>
 
@@ -128,28 +136,28 @@ export default function ResumeUpload() {
 
         <Card>
           <CardHeader>
-            <CardTitle>1. Upload resume (PDF)</CardTitle>
+            <CardTitle className="text-slate-50">1. Upload resume (PDF)</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div
-              className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors ${
-                dragActive ? 'border-blue-500 bg-blue-50/40' : 'border-gray-300 bg-gray-50'
+              className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-colors ${
+                dragActive ? 'border-indigo-400 bg-indigo-500/10' : 'border-white/15 bg-slate-950/60'
               }`}
               onDrop={handleDrop}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
             >
-              <Upload className="h-8 w-8 text-blue-600" />
+              <Upload className="h-8 w-8 text-indigo-400" />
               <div className="space-y-1">
-                <p className="text-sm font-medium text-gray-900">
+                <p className="text-sm font-medium text-slate-100">
                   Drag and drop your resume here
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-400">
                   PDF only, up to 5MB
                 </p>
               </div>
               <div>
-                <label className="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 shadow-sm cursor-pointer hover:bg-gray-50">
+                <label className="inline-flex items-center rounded-full border border-white/15 bg-slate-900/80 px-4 py-1.5 text-sm font-medium text-slate-100 shadow-sm cursor-pointer hover:bg-slate-800/90 hover:border-white/25 transition-colors">
                   <span>Browse files</span>
                   <Input
                     type="file"
@@ -160,7 +168,7 @@ export default function ResumeUpload() {
                 </label>
               </div>
               {file && (
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-slate-300">
                   Selected: <span className="font-medium">{file.name}</span>
                 </p>
               )}
@@ -168,11 +176,11 @@ export default function ResumeUpload() {
 
             {uploading && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-gray-600">
+                <div className="flex items-center justify-between text-xs text-slate-300">
                   <span>Uploading and parsing resume...</span>
                   <span>{uploadProgress}%</span>
                 </div>
-                <Progress value={uploadProgress} />
+                <Progress value={uploadProgress} className="bg-slate-800" />
               </div>
             )}
 
@@ -198,7 +206,7 @@ export default function ResumeUpload() {
             </div>
 
             {resumeText && (
-              <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm text-green-700">
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
                 <FileText className="h-4 w-4" />
                 <span>Resume parsed successfully. ({resumeText.length} characters)</span>
               </div>
@@ -209,7 +217,7 @@ export default function ResumeUpload() {
         {resumeText && (
           <Card>
             <CardHeader>
-              <CardTitle>2. Interview details</CardTitle>
+            <CardTitle className="text-slate-50">2. Interview details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -226,7 +234,7 @@ export default function ResumeUpload() {
                 <Label htmlFor="level">Experience level</Label>
                 <select
                   id="level"
-                  className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="flex h-10 w-full rounded-xl border border-white/10 bg-slate-900/70 px-3 py-2 text-sm text-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   value={experienceLevel}
                   onChange={(e) => setExperienceLevel(e.target.value)}
                 >

@@ -20,6 +20,8 @@ export const saveInterviewReport = async (req, res, next) => {
       questions: questions.map(q => ({
         questionText: q.questionText,
         userAnswer: q.userAnswer,
+        phase: q.phase,
+        questionType: q.questionType,
         aiEvaluation: q.aiEvaluation
       })),
       finalScore,

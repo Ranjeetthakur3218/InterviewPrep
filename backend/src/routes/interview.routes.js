@@ -1,5 +1,5 @@
 import express from 'express'
-import { startInterview, submitAnswer, submitCode } from '../controllers/interview.controller.js'
+import { startInterview, submitAnswer, submitCode, runCode } from '../controllers/interview.controller.js'
 import { saveInterviewReport, listInterviewHistory, getInterviewReportById } from '../controllers/interviewReport.controller.js'
 import authenticate from '../middleware/auth.js'
 
@@ -22,5 +22,8 @@ router.post('/:interviewId/answer', authenticate, submitAnswer)
 
 // Submit code answer (DSA)
 router.post('/:interviewId/submit-code', authenticate, submitCode)
+
+// Run code against test cases without finishing interview (DSA)
+router.post('/:interviewId/run-code', authenticate, runCode)
 
 export default router
